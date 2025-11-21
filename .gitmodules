@@ -1,0 +1,6 @@
+[submodule "src/som-ruleset"]
+        path = src/som-ruleset
+        url = https://github.com/som/som-ruleset
+[submodule "som-ruleset"]
+        path = som-ruleset
+        url = https://github.com/som/som-ruleset/

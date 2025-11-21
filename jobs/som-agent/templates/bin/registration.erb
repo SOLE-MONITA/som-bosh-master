@@ -1,0 +1,45 @@
+#!/bin/bash
+
+JOB_NAME=som-agent
+JOB_DIR=/var/vcap/jobs/$JOB_NAME
+PACKAGE_DIR=/var/vcap/packages/som-agent
+LOG_DIR=/var/vcap/sys/log/$JOB_NAME
+INSTALL_DIR=/var/ossec
+
+# Start daemon
+while true
+do
+  TIMESTAMP=`date "+%Y-%m-%d %H:%M:%S"`
+  # Check if the agent is registered.
+  grep bosh-noregistered ${INSTALL_DIR}/etc/client.keys
+  if [[ $? -eq 0 ]] ; then
+      SSL_CREDS=""
+      if  [[ "<%= p("som_agent_cert") %>" != "" ]] && \
+        [[ "<%= p("som_agent_key") %>" != "" ]] ; then
+        SSL_CREDS="-x ${INSTALL_DIR}/etc/sslagent.cert -k ${INSTALL_DIR}/etc/sslagent.key"
+      fi
+      if ${INSTALL_DIR}/bin/agent-auth -m <%= p("som_server_registration_address") %> -A <%= p("som_agents_prefix") %>`hostname` $SSL_CREDS
+      then
+        cp ${PACKAGE_DIR}/etc/client.keys ${INSTALL_DIR}/etc/
+        echo "$TIMESTAMP : INFO : Registration success"  >> ${LOG_DIR}/setup.log
+        ${JOB_DIR}/bin/som_agent_ctl som-agentd stop
+        ${JOB_DIR}/bin/som_agent_ctl som-agentd start
+      else
+        cp ${JOB_DIR}/config/client.keys.sample ${INSTALL_DIR}/etc/client.keys
+        echo "$TIMESTAMP : ERROR : Registration failure"  >> ${LOG_DIR}/setup.log
+      fi
+  # Check if the agent is connected
+  else 
+      netstat -vatunp|grep som-agentd
+      if [ $? -eq 0 ] ; then
+        echo "$TIMESTAMP : INFO : Agent connected to the Manager."  >> ${LOG_DIR}/setup.log
+        exit 0
+      else
+        echo "$TIMESTAMP : ERROR : Agent not connected to the Manager."  >> ${LOG_DIR}/setup.log
+        ${JOB_DIR}/bin/som_agent_ctl som-agentd stop
+        ${JOB_DIR}/bin/som_agent_ctl som-agentd start
+      fi
+  fi
+  sleep 120
+done
+exit 0

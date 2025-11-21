@@ -1,0 +1,30 @@
+check process som-execd
+  matching "som-execd"
+  start program "/var/vcap/jobs/som-agent/bin/som_agent_ctl start"
+  stop program "/var/vcap/jobs/som-agent/bin/som_agent_ctl stop"
+  group vcap
+
+check process som-agentd
+  matching "som-agentd"
+  start program "/var/vcap/jobs/som-agent/bin/som_agent_ctl start"
+  stop program "/var/vcap/jobs/som-agent/bin/som_agent_ctl stop"
+  group vcap
+
+check process som-logcollector
+  matching "som-logcollector"
+  start program "/var/vcap/jobs/som-agent/bin/som_agent_ctl start"
+  stop program "/var/vcap/jobs/som-agent/bin/som_agent_ctl stop"
+  group vcap
+
+
+check process som-syscheckd
+  matching "som-syscheckd"
+  start program "/var/vcap/jobs/som-agent/bin/som_agent_ctl start"
+  stop program "/var/vcap/jobs/som-agent/bin/som_agent_ctl stop"
+  group vcap
+  
+check process som-modulesd
+  matching "som-modulesd"
+  start program "/var/vcap/jobs/som-agent/bin/som_agent_ctl start"
+  stop program "/var/vcap/jobs/som-agent/bin/som_agent_ctl stop"
+  group vcap  

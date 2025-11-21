@@ -1,0 +1,6 @@
+---
+name: som-manager
+dependencies: []
+
+files:
+- som/som-manager.tar.gz

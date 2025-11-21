@@ -1,0 +1,23 @@
+---
+  releases:
+  - name: "som"
+    version: 4.4.0
+  
+  addons:
+  - name: som
+    release: 4.4.0
+    jobs:
+    - name: som-agent
+      release: som
+      properties:
+          som_server_address: 172.31.32.4 
+          som_server_registration_address: 172.31.32.4
+          som_server_worker_address: 172.31.32.4
+          som_server_protocol: "tcp"
+          som_agents_prefix: "bosh-"
+          som_agent_profile: "generic"
+          som_multinode: false
+    exclude:
+      deployments: 
+      - som-manager
+      - som-manager-worker

@@ -1,0 +1,97 @@
+check process som-analysisd
+  matching "som-analysisd"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+check process som-execd
+  matching "som-execd"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+check process som-remoted
+  matching "som-remoted"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+
+check process som-logcollector
+  matching "som-logcollector"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+
+check process som-syscheckd
+ matching "som-syscheckd"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+check process som-monitord
+  matching "som-monitord"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+check process som-modulesd
+  matching "som-modulesd"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+check process som-authd
+  matching "som-authd"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+  
+check process som-db
+  matching "som-db"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap
+
+#check process som-dbd
+#  matching "som-dbd"
+#  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+#  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+#  group vcap
+
+#check process som-clusterd
+#  matching "som-clusterd"
+#  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+#  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+#  group vcap
+
+#check process som-maild
+#  matching "som-maild"
+#  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+#  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+#  group vcap
+
+#check process som-agentlessd
+#  matching "som-agentlessd"
+#  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+#  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+#  group vcap
+
+#check process som-integratord
+#  matching "som-integratord"
+#  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+#  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+#  group vcap
+
+#check process som-csyslogd
+#  matching "som-csyslogd"
+#  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+#  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+#  group vcap
+
+check process som-apid
+  matching "som-apid"
+  start program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl start"
+  stop program "/var/vcap/jobs/som-manager-worker/bin/som_server_ctl stop"
+  group vcap

@@ -1,0 +1,32 @@
+---
+name: som-manager
+
+releases:
+- name: som
+  version: 4.4.0
+
+stemcells:
+- alias: default
+  os: ubuntu-bionic
+  version: 1.13
+
+update:
+  canaries: 2
+  max_in_flight: 1
+  canary_watch_time: 5000-60000
+  update_watch_time: 5000-60000
+
+instance_groups:
+- name: som-manager
+  azs: [z1]
+  instances: 1
+  jobs:
+  - name: som-manager
+    release: som
+  vm_type: default
+  stemcell: default
+  disk_size: 10240
+  networks:
+  - name: default
+  properties:
+    cluster_key: "d683ecbf1f357cba8c86594dd0094a0c"

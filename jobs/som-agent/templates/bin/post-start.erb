@@ -1,0 +1,19 @@
+#!/bin/bash
+
+set -u # report the usage of uninitialized variables
+
+JOB_NAME=som-agent
+JOB_DIR=/var/vcap/jobs/$JOB_NAME
+LOG_DIR=/var/vcap/sys/log/$JOB_NAME
+SOM_LOG_DIR=/var/ossec/logs
+TIMESTAMP=`date "+%Y-%m-%d %H:%M:%S"`
+
+# Checking connection
+sleep 45
+if grep "Connected to the server" ${SOM_LOG_DIR}/ossec.log > /dev/null; then
+  echo "$TIMESTAMP : INFO : Agent successfully installed, registered, and connected to the manager."  >> ${LOG_DIR}/setup.log
+else
+  echo "$TIMESTAMP : ERROR : Agent is not connected to the manager. Retrying in 120 seconds."  >> ${LOG_DIR}/setup.log
+fi
+
+exit 0
